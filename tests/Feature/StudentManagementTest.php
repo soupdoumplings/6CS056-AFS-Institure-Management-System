@@ -1,12 +1,13 @@
 <?php
 
 use App\Models\Student;
+use App\Models\User;
 
 describe('student management', function () {
     it('renders the student register', function () {
         $student = Student::factory()->create(['name' => 'Maya Sherpa']);
 
-        $this->get(route('students.index'))
+        $this->actingAs(User::factory()->create())->get(route('students.index'))
             ->assertSee('Students')
             ->assertSee($student->name);
     });
@@ -20,17 +21,15 @@ describe('student management', function () {
             'date_of_birth' => '2002-03-14',
         ];
 
-        $this->post(route('students.store'), $payload)
+        $this->actingAs(User::factory()->create())->post(route('students.store'), $payload)
             ->assertRedirect();
 
-        $this->assertDatabaseHas('students', [
-            'name' => 'Maya Sherpa',
-            'email' => 'maya@example.test',
-        ]);
+        $this->assertDatabaseHas('students', ['name' => 'Maya Sherpa', 'email' => 'maya@example.test']);
     });
 
     it('rejects a student without required details', function () {
-        $this->from(route('students.create'))
+        $this->actingAs(User::factory()->create())
+            ->from(route('students.create'))
             ->post(route('students.store'), [])
             ->assertRedirect(route('students.create'))
             ->assertSessionHasErrors(['name', 'email', 'phone']);

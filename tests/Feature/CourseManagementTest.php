@@ -1,12 +1,14 @@
 <?php
 
 use App\Models\Course;
+use App\Models\User;
 
 describe('course management', function () {
-    it('renders the course edit', function () {
-        $course = Course::factory()->create(['name' => 'Editorial Direction']);
+    it('renders the course list for its owner', function () {
+        $user = User::factory()->create();
+        $course = Course::factory()->for($user)->create(['name' => 'Editorial Direction']);
 
-        $this->get(route('courses.index'))
+        $this->actingAs($user)->get(route('courses.index'))
             ->assertSee('Courses')
             ->assertSee($course->name);
     });
@@ -21,7 +23,7 @@ describe('course management', function () {
             'is_active' => true,
         ];
 
-        $this->post(route('courses.store'), $payload)
+        $this->actingAs(User::factory()->create())->post(route('courses.store'), $payload)
             ->assertRedirect();
 
         $this->assertDatabaseHas('courses', [
@@ -32,7 +34,8 @@ describe('course management', function () {
     });
 
     it('rejects an unsupported course difficulty', function () {
-        $this->from(route('courses.create'))
+        $this->actingAs(User::factory()->create())
+            ->from(route('courses.create'))
             ->post(route('courses.store'), [
                 'name' => 'Creative Coding',
                 'description' => 'An introduction to expressive interfaces.',
