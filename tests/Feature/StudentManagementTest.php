@@ -4,12 +4,36 @@ use App\Models\Student;
 use App\Models\User;
 
 describe('student management', function () {
-    it('renders the student register', function () {
-        $student = Student::factory()->create(['name' => 'Maya Sherpa']);
-
+    it('renders the student register data shell', function () {
         $this->actingAs(User::factory()->create())->get(route('students.index'))
             ->assertSee('Students')
-            ->assertSee($student->name);
+            ->assertSee('id="student-results"', false);
+    });
+
+    it('returns matching students with pagination data', function () {
+        $matchingStudent = Student::factory()->create(['name' => 'Maya Sherpa']);
+        Student::factory()->count(10)->create(['name' => 'Other Student']);
+
+        $this->actingAs(User::factory()->create())
+            ->getJson(route('students.data', ['search' => 'maya', 'page' => 1]))
+            ->assertOk()
+            ->assertJsonPath('students.0.id', $matchingStudent->id)
+            ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('last_page', 1)
+            ->assertJsonCount(1, 'students');
+    });
+
+    it('returns the requested student page', function () {
+        Student::factory()->count(10)->create(['created_at' => now()->subMinute()]);
+        $newestStudent = Student::factory()->create(['created_at' => now()]);
+
+        $this->actingAs(User::factory()->create())
+            ->getJson(route('students.data', ['page' => 2]))
+            ->assertOk()
+            ->assertJsonPath('current_page', 2)
+            ->assertJsonPath('last_page', 2)
+            ->assertJsonCount(1, 'students')
+            ->assertJsonMissing(['id' => $newestStudent->id]);
     });
 
     it('creates a student with valid details', function () {

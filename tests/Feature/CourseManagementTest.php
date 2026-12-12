@@ -13,6 +13,31 @@ describe('course management', function () {
             ->assertSee($course->name);
     });
 
+    it('returns only matching courses owned by a regular user', function () {
+        $user = User::factory()->create();
+        $matchingCourse = Course::factory()->for($user)->create(['name' => 'Laravel Foundations']);
+        Course::factory()->for($user)->create(['name' => 'Design Systems']);
+        $otherUsersCourse = Course::factory()->create(['name' => 'Laravel Architecture']);
+
+        $this->actingAs($user)->getJson(route('courses.search', ['search' => 'laravel']))
+            ->assertOk()
+            ->assertJsonPath('0.id', $matchingCourse->id)
+            ->assertJsonCount(1)
+            ->assertJsonMissing(['id' => $otherUsersCourse->id]);
+    });
+
+    it('returns all matching courses for an administrator', function () {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $firstCourse = Course::factory()->create(['name' => 'Laravel Foundations']);
+        $secondCourse = Course::factory()->create(['name' => 'Laravel Architecture']);
+
+        $this->actingAs($admin)->getJson(route('courses.search', ['search' => 'laravel']))
+            ->assertOk()
+            ->assertJsonCount(2)
+            ->assertJsonFragment(['id' => $firstCourse->id])
+            ->assertJsonFragment(['id' => $secondCourse->id]);
+    });
+
     it('creates an active course with valid details', function () {
         $payload = [
             'name' => 'Creative Coding',
