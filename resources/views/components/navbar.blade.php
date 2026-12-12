@@ -1,6 +1,6 @@
 <header class="border-b border-black/10 bg-white/70 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 lg:px-10">
-        <a href="{{ route('home') }}" class="font-serif text-3xl font-black tracking-[-0.05em] sm:text-4xl">Institute</a>
+        <a href="{{ route('home') }}" class="font-serif text-3xl font-black tracking-[-0.05em] sm:text-4xl">अभिलेख</a>
         <nav class="flex items-center gap-5 text-[0.65rem] font-bold uppercase tracking-[0.18em] sm:gap-8 sm:text-xs">
             @auth
                 <a href="{{ route('students.index') }}">Students</a>

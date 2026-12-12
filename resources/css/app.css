@@ -48,6 +48,61 @@
         transform: rotate(-18deg);
     }
 
+    .home-hero {
+        border: 1px solid rgb(0 0 0 / 12%);
+        background:
+            radial-gradient(circle at 82% 18%, rgb(255 255 255 / 90%) 0 7%, transparent 7.2%),
+            linear-gradient(118deg, rgb(255 255 255 / 82%) 0%, rgb(255 255 255 / 52%) 47%, rgb(232 180 202 / 88%) 100%),
+            #d5d0cb;
+        box-shadow: 0 24px 46px rgb(38 21 28 / 14%);
+    }
+
+    .home-hero::before {
+        position: absolute;
+        top: -8rem;
+        right: -6rem;
+        width: min(46vw, 31rem);
+        aspect-ratio: 1;
+        border: 2px solid rgb(33 30 30 / 70%);
+        border-radius: 50%;
+        content: '';
+        opacity: 0.72;
+        transform: rotate(22deg);
+    }
+
+    .home-hero::after {
+        position: absolute;
+        top: 27%;
+        right: 9%;
+        width: min(22vw, 12rem);
+        aspect-ratio: 1;
+        border: 1px solid rgb(33 30 30 / 60%);
+        border-radius: 50%;
+        box-shadow: 2.4rem 2.4rem 0 -2.15rem rgb(33 30 30 / 75%);
+        content: '';
+    }
+
+    .home-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 0.35rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transition: gap 180ms ease;
+    }
+
+    .home-link:hover {
+        gap: 1.15rem;
+    }
+
+    .home-link-light {
+        color: #fff;
+    }
+
     .student-card {
         border: 1px solid rgb(0 0 0 / 10%);
         background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(246 234 239 / 78%));
