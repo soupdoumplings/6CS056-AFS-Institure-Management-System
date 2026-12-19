@@ -33,3 +33,7 @@ Unprefixed Tailwind utilities apply at all widths. Variants such as `sm:` and `m
 3. Search both listings and use student pagination.
 4. Check navigation, form widths and table scrolling at mobile, tablet and desktop widths.
 5. Capture screenshots at those sizes for the workshop report.
+
+## Responsive screenshots
+
+The `workshop6-screenshots` folder contains full-page captures at 390 px, 768 px and 1440 px. The screenshots use sample records in a temporary database. The create, edit and detail routes use the `course` and `student` view directories.
