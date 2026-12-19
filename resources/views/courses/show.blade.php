@@ -10,8 +10,8 @@
             ])>{{ $course->difficulty }}</span>
         </div>
         <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="max-w-4xl font-serif text-6xl leading-[0.82] tracking-[-0.07em] sm:text-8xl">{{ $course->name }}</h1>
-            <a href="{{ route('courses.edit', $course) }}" class="inline-flex w-fit items-center bg-[#171717] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#8d2445]">Edit course</a>
+            <h1 class="max-w-4xl break-words font-serif text-4xl leading-tight tracking-tight sm:text-6xl">{{ $course->name }}</h1>
+            <a href="{{ route('courses.edit', $course) }}" class="inline-flex w-fit items-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Edit course</a>
         </div>
     </section>
 

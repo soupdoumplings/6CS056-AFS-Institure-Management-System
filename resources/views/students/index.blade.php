@@ -14,7 +14,12 @@
 
     <p id="student-search-error" class="mb-5 hidden text-sm text-[#8d2445]" role="alert"></p>
 
-    <div id="student-results" class="grid gap-5 md:grid-cols-2 xl:grid-cols-4"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table class="w-full min-w-[600px] text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600"><tr><th class="px-5 py-4">Name</th><th class="px-5 py-4">Email</th><th class="px-5 py-4">Phone</th><th class="px-5 py-4">Action</th></tr></thead>
+            <tbody id="student-results" class="divide-y divide-slate-100"></tbody>
+        </table>
+    </div>
 
     <div id="student-pagination" class="mt-8 flex items-center justify-between border-t border-black/15 pt-5">
         <button type="button" id="student-previous" disabled class="border border-black px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
@@ -70,21 +75,16 @@
 
         function renderStudents(data) {
             if (data.students.length === 0) {
-                return '<div class="col-span-full bg-[#f8f6f1] px-6 py-20 text-center"><p class="font-serif text-3xl tracking-[-0.04em]">No students found.</p></div>';
+                return '<tr><td colspan="4" class="px-5 py-10 text-center text-slate-500">No students found.</td></tr>';
             }
 
             return data.students.map((student) => `
-                <article class="student-card group flex min-h-72 flex-col justify-between p-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="text-xs font-bold tracking-[0.16em] text-[#8d2445]">${String(student.id).padStart(3, '0')}</span>
-                        <a href="/students/${student.id}" class="text-[0.62rem] font-bold uppercase tracking-[0.16em] underline underline-offset-4">View profile</a>
-                    </div>
-                    <div>
-                        <h2 class="font-serif text-3xl leading-none tracking-[-0.04em]">${escapeHtml(student.name)}</h2>
-                        <p class="mt-3 truncate text-sm text-black/60">${escapeHtml(student.email)}</p>
-                        <p class="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-black/45">${escapeHtml(student.phone)}</p>
-                    </div>
-                </article>
+                <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-4 font-semibold text-slate-900">${escapeHtml(student.name)}</td>
+                    <td class="whitespace-nowrap px-5 py-4 text-slate-600">${escapeHtml(student.email)}</td>
+                    <td class="whitespace-nowrap px-5 py-4 text-slate-600">${escapeHtml(student.phone)}</td>
+                    <td class="whitespace-nowrap px-5 py-4"><a href="/students/${student.id}" class="font-semibold text-blue-700 hover:text-blue-900">View profile</a></td>
+                </tr>
             `).join('');
         }
 

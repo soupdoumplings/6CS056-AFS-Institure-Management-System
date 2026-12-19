@@ -14,33 +14,23 @@
 
     <p id="course-search-error" class="mb-5 hidden text-sm text-[#8d2445]" role="alert"></p>
 
-    <div id="course-results" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        @forelse ($courses as $course)
-            <article class="student-card group flex min-h-72 flex-col justify-between p-6">
-                <div class="flex items-start justify-between gap-4">
-                    <span @class([
-                        'course-tag',
-                        'bg-[#d8e7d9] text-[#24533a]' => $course->difficulty === 'Easy',
-                        'bg-[#e9ddbb] text-[#69551b]' => $course->difficulty === 'Medium',
-                        'bg-[#ead5d9] text-[#6b263d]' => $course->difficulty === 'Hard',
-                    ])>{{ $course->difficulty }}</span>
-                    <a href="{{ route('courses.show', $course) }}" class="text-[0.62rem] font-bold uppercase tracking-[0.16em] underline underline-offset-4" aria-label="View {{ $course->name }}">View course</a>
-                </div>
-                <div>
-                    <h2 class="font-serif text-3xl leading-[0.95] tracking-[-0.04em]">{{ $course->name }}</h2>
-                    <p class="mt-3 line-clamp-2 text-sm leading-6 text-black/60">{{ $course->description }}</p>
-                    <div class="mt-5 flex items-center justify-between border-t border-black/15 pt-4 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-black/55">
-                        <span>{{ $course->duration }} weeks</span>
-                        <span>Rs. {{ number_format((float) $course->fee, 2) }}</span>
-                    </div>
-                </div>
-            </article>
-        @empty
-            <div class="col-span-full bg-[#f8f6f1] px-6 py-20 text-center">
-                <p class="font-serif text-3xl tracking-[-0.04em]">The course edit is waiting for its opening story.</p>
-                <a href="{{ route('courses.create') }}" class="mt-5 inline-block border-b border-black text-xs font-bold uppercase tracking-[0.16em]">Add a course</a>
-            </div>
-        @endforelse
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table class="w-full min-w-[650px] text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600"><tr><th class="px-5 py-4">Course</th><th class="px-5 py-4">Difficulty</th><th class="px-5 py-4">Duration</th><th class="px-5 py-4">Fee</th><th class="px-5 py-4">Action</th></tr></thead>
+            <tbody id="course-results" class="divide-y divide-slate-100">
+                @forelse ($courses as $course)
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-4"><span class="font-semibold text-slate-900">{{ $course->name }}</span><p class="mt-1 text-slate-500">{{ $course->description }}</p></td>
+                        <td class="whitespace-nowrap px-5 py-4">{{ $course->difficulty }}</td>
+                        <td class="whitespace-nowrap px-5 py-4">{{ $course->duration }} weeks</td>
+                        <td class="whitespace-nowrap px-5 py-4">Rs. {{ number_format((float) $course->fee, 2) }}</td>
+                        <td class="whitespace-nowrap px-5 py-4"><a href="{{ route('courses.show', $course) }}" class="font-semibold text-blue-700 hover:text-blue-900">View course</a></td>
+                    </tr>
+                @empty
+                    <tr><td colspan="5" class="px-5 py-10 text-center text-slate-500">No courses found.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
     <script>
@@ -96,32 +86,20 @@
         }
 
         function buildCourseCard(course) {
-            const difficultyClasses = {
-                Easy: 'bg-[#d8e7d9] text-[#24533a]',
-                Medium: 'bg-[#e9ddbb] text-[#69551b]',
-                Hard: 'bg-[#ead5d9] text-[#6b263d]',
-            };
-
             return `
-                <article class="student-card group flex min-h-72 flex-col justify-between p-6">
-                    <div class="flex items-start justify-between gap-4">
-                        <span class="course-tag ${difficultyClasses[course.difficulty] ?? ''}">${escapeHtml(course.difficulty)}</span>
-                        <a href="/courses/${course.id}" class="text-[0.62rem] font-bold uppercase tracking-[0.16em] underline underline-offset-4">View course</a>
-                    </div>
-                    <div>
-                        <h2 class="font-serif text-3xl leading-[0.95] tracking-[-0.04em]">${escapeHtml(course.name)}</h2>
-                        <p class="mt-3 line-clamp-2 text-sm leading-6 text-black/60">${escapeHtml(course.description)}</p>
-                        <div class="mt-5 flex items-center justify-between border-t border-black/15 pt-4 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-black/55">
-                            <span>${course.duration} weeks</span>
-                            <span>Rs. ${Number(course.fee).toFixed(2)}</span>
-                        </div>
-                    </div>
-                </article>
+                <tr class="hover:bg-slate-50">
+                    <td class="px-5 py-4"><span class="font-semibold text-slate-900">${escapeHtml(course.name)}</span><p class="mt-1 text-slate-500">${escapeHtml(course.description)}</p></td>
+                    <td class="whitespace-nowrap px-5 py-4">${escapeHtml(course.difficulty)}</td>
+                    <td class="whitespace-nowrap px-5 py-4">${escapeHtml(course.duration)} weeks</td>
+                    <td class="whitespace-nowrap px-5 py-4">Rs. ${Number(course.fee).toFixed(2)}</td>
+                    <td class="whitespace-nowrap px-5 py-4"><a href="/courses/${course.id}" class="font-semibold text-blue-700 hover:text-blue-900">View course</a></td>
+                </tr>
             `;
         }
 
         function emptyCourseState() {
-            return '<div class="col-span-full bg-[#f8f6f1] px-6 py-20 text-center"><p class="font-serif text-3xl tracking-[-0.04em]">No courses found.</p></div>';
+            return '<tr><td colspan="5" class="px-5 py-10 text-center text-slate-500">No courses found.</td></tr>';
         }
+
     </script>
 </x-layouts.app>

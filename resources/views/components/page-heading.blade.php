@@ -1,20 +1,12 @@
 @props(['eyebrow', 'title', 'description', 'actionLabel' => null, 'actionUrl' => null])
 
-<section class="magazine-masthead relative mb-10 overflow-hidden lg:mb-12">
-    <div class="relative z-10 flex min-h-80 flex-col justify-between p-7 sm:p-10 lg:min-h-96 lg:p-12">
-        <div class="flex items-start justify-between gap-6">
-            <p class="text-[0.62rem] font-bold uppercase tracking-[0.28em] text-[#9d1d56]">{{ $eyebrow }}</p>
-            <p class="text-right text-[0.58rem] font-bold uppercase tracking-[0.18em] text-black/50">Volume 01<br>Institute Edit</p>
-        </div>
-        <div class="max-w-3xl">
-            <h1 class="font-serif text-6xl leading-[0.77] tracking-[-0.075em] sm:text-7xl lg:text-8xl">{{ $title }}</h1>
-            <p class="mt-6 max-w-xl text-sm leading-6 text-black/65">{{ $description }}</p>
-        </div>
+<section class="mb-8 flex flex-col gap-6 sm:mb-10 md:flex-row md:items-end md:justify-between">
+    <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">{{ $eyebrow }}</p>
+        <h1 class="mt-2 break-words font-serif text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{{ $title }}</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{{ $description }}</p>
     </div>
-
     @if ($actionLabel && $actionUrl)
-        <a href="{{ $actionUrl }}" class="absolute right-7 top-28 z-20 inline-flex w-fit items-center bg-[#9d1d56] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#211e1e] sm:right-10 lg:right-12">
-            {{ $actionLabel }}
-        </a>
+        <a href="{{ $actionUrl }}" class="inline-flex w-fit shrink-0 items-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">{{ $actionLabel }}</a>
     @endif
 </section>

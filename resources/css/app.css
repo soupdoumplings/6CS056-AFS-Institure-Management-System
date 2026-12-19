@@ -8,15 +8,6 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-@layer base {
-    body {
-        background:
-            radial-gradient(circle at 15% 12%, rgb(255 255 255 / 85%) 0 8%, transparent 25%),
-            radial-gradient(circle at 85% 88%, rgb(217 111 153 / 12%) 0 10%, transparent 28%),
-            linear-gradient(115deg, #e6e1dd 0%, #f8f7f4 44%, #dcd7d2 100%);
-    }
-}
-
 @layer components {
     .editorial-page {
         background-image:
@@ -117,15 +108,15 @@
     }
 
     .field-label {
-        @apply mb-2 block text-[0.65rem] font-bold uppercase tracking-[0.16em] text-black/65;
+        @apply mb-2 block text-sm font-semibold text-slate-700;
     }
 
     .field-input {
-        @apply block w-full border-b border-black/35 bg-transparent px-0 py-3 text-base outline-none transition placeholder:text-black/30 focus:border-[#9d1d56] focus:ring-0;
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200;
     }
 
     .detail-cell {
-        @apply border-b border-r border-black/15 p-5;
+        @apply border-b border-r border-slate-200 bg-white p-5;
     }
 
     .detail-cell dt {

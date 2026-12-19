@@ -8,9 +8,9 @@
     <title>{{ $title }} | Atelier Institute</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="editorial-page min-h-screen font-sans text-[#211e1e] antialiased">
+<body class="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900 antialiased">
     <x-navbar />
-    <main class="mx-auto w-full max-w-7xl px-6 py-10 lg:px-10 lg:py-14">
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
         <x-alert />
         {{ $slot }}
     </main>

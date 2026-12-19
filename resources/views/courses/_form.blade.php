@@ -35,6 +35,6 @@
 </div>
 
 <div class="mt-8 flex flex-wrap items-center gap-5">
-    <button class="bg-[#171717] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#8d2445]" type="submit">{{ $submitLabel }}</button>
+    <button class="cursor-pointer rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800" type="submit">{{ $submitLabel }}</button>
     <a href="{{ route('courses.index') }}" class="text-xs font-bold uppercase tracking-[0.16em] underline underline-offset-4">Cancel</a>
 </div>

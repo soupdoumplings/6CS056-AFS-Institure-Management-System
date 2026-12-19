@@ -2,8 +2,8 @@
     <section class="border-b border-black pb-8">
         <p class="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-[#8d2445]">Student profile · {{ str_pad((string) $student->id, 3, '0', STR_PAD_LEFT) }}</p>
         <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h1 class="font-serif text-6xl leading-[0.82] tracking-[-0.07em] sm:text-8xl">{{ $student->name }}</h1>
-            <a href="{{ route('students.edit', $student) }}" class="inline-flex w-fit items-center bg-[#171717] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#8d2445]">Edit profile</a>
+            <h1 class="break-words font-serif text-4xl leading-tight tracking-tight sm:text-6xl">{{ $student->name }}</h1>
+            <a href="{{ route('students.edit', $student) }}" class="inline-flex w-fit items-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Edit profile</a>
         </div>
     </section>
 
